@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XCAT MOBILE | ร้านมือถือออนไลน์</title>
+<style>
+:root{--ink:#101828;--muted:#667085;--blue:#2563eb;--cyan:#38bdf8;--bg:#f5f7fb;--line:#e7eaf0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#0b1220;color:white;position:sticky;top:0;z-index:5;box-shadow:0 4px 20px #10182822}
+.top{max-width:1180px;margin:auto;padding:16px 22px;display:flex;align-items:center;gap:22px}
+.logo{font-size:23px;font-weight:900;letter-spacing:.5px;white-space:nowrap}.logo span{color:#60a5fa}
+.search{flex:1;display:flex;background:#fff;border-radius:12px;overflow:hidden}.search input{border:0;padding:12px 14px;flex:1;min-width:0;font-size:14px;outline:0}.search button{border:0;background:#2563eb;color:white;padding:0 18px;font-weight:700;cursor:pointer}
+.cartbtn{border:1px solid #ffffff55;color:white;background:#172338;border-radius:12px;padding:11px 15px;cursor:pointer;font-weight:700;white-space:nowrap}
+nav{background:#142033}.navin{max-width:1180px;margin:auto;padding:10px 22px;display:flex;gap:22px;flex-wrap:wrap}.navin a{color:#d8e2f2;text-decoration:none;font-size:13px}
+main{max-width:1180px;margin:26px auto;padding:0 22px}
+.hero{border-radius:22px;background:linear-gradient(115deg,#101a31,#173d79 65%,#1686b8);color:white;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden;min-height:245px}
+.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:0 0 12px}.hero p{color:#dbeafe;margin:0 0 22px}.hero .cta{display:inline-block;background:#fff;color:#12356c;padding:12px 19px;border-radius:10px;text-decoration:none;font-weight:800}
+.heroart{font-size:105px;filter:drop-shadow(0 16px 18px #0006);transform:rotate(-9deg);padding-right:35px}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 30px}.perk{background:#fff;border:1px solid var(--line);padding:16px;border-radius:14px;font-weight:700}.perk small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:28px 0 16px}.sectionhead h2{margin:0;font-size:24px}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter{border:1px solid var(--line);background:white;border-radius:99px;padding:9px 15px;cursor:pointer;color:#344054}.filter.active{background:#10264b;color:white;border-color:#10264b}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{background:white;border:1px solid var(--line);border-radius:17px;padding:14px;display:flex;flex-direction:column;min-width:0;transition:.2s}.product:hover{transform:translateY(-3px);box-shadow:0 12px 28px #10182812}
+.pic{height:175px;border-radius:13px;background:linear-gradient(145deg,#edf4ff,#dce8fa);display:grid;place-items:center;position:relative;overflow:hidden}.phone{width:77px;height:145px;border:5px solid #202b3c;border-radius:17px;background:linear-gradient(145deg,#a5d8ff,#3456a8);box-shadow:12px 12px 20px #1e293b33;position:relative}.phone:before{content:"";position:absolute;width:24px;height:5px;background:#1f2937;border-radius:9px;top:4px;left:21px}.phone:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#111827;top:11px;left:8px}.phone.p2{background:linear-gradient(145deg,#f9d5e5,#7c3aed)}.phone.p3{background:linear-gradient(145deg,#c9f3dd,#0f766e)}.phone.p4{background:linear-gradient(145deg,#f8e6b0,#b45309)}
+.tag{position:absolute;top:10px;left:10px;background:#eaf2ff;color:#1d4ed8;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:800}
+.product h3{font-size:15px;margin:13px 0 5px;min-height:42px}.spec{font-size:12px;color:var(--muted);margin-bottom:12px}.price{font-size:19px;font-weight:900;margin-top:auto}.old{font-size:12px;color:#98a2b3;text-decoration:line-through;margin-left:7px;font-weight:400}.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}.detail{border:1px solid #cbd5e1;background:#fff;color:#183153;border-radius:10px;padding:10px 6px;cursor:pointer;font-weight:800;font-size:12px}.add{border:0;background:#165dce;color:white;border-radius:10px;padding:10px 6px;cursor:pointer;font-weight:800;font-size:12px}.add:hover{background:#104aa7}
+footer{margin-top:45px;background:#0b1220;color:#d7e0ee;padding:28px 22px}.foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot small{color:#9ba9bd}
+.overlay{display:none;position:fixed;inset:0;background:#0b122099;z-index:10;justify-content:flex-end}.overlay.show{display:flex}.drawer{width:min(440px,100%);height:100%;background:white;padding:22px;overflow:auto;box-shadow:-10px 0 35px #0002}.drawhead{display:flex;justify-content:space-between;align-items:center}.drawhead h2{margin:0}.x{border:0;background:#eef2f7;border-radius:9px;padding:8px 12px;cursor:pointer;font-size:18px}.cartrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:15px 0}.cartrow b{display:block;font-size:14px}.cartrow small{color:var(--muted)}.qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qty button{border:1px solid var(--line);background:white;border-radius:6px;width:25px;height:25px;cursor:pointer}.total{display:flex;justify-content:space-between;font-size:18px;font-weight:900;padding:18px 0}.checkout{width:100%;border:0;background:#155bd1;color:white;padding:14px;border-radius:11px;font-weight:900;cursor:pointer}.empty{text-align:center;color:var(--muted);padding:45px 10px}
+.modal{display:none;position:fixed;inset:0;background:#0b122099;z-index:20;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modalbox{background:white;border-radius:18px;padding:24px;width:min(480px,100%);max-height:90vh;overflow:auto}.modalbox h2{margin-top:0}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid #d0d5dd;border-radius:9px;padding:11px;font:inherit}.note{background:#fff8e6;color:#805b00;border-radius:10px;padding:11px;font-size:12px;line-height:1.5;margin:12px 0}.success{text-align:center;padding:20px}.success .check{font-size:55px}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,1fr)}.hero{padding:30px}.heroart{font-size:75px}.top{flex-wrap:wrap}.search{order:3;flex-basis:100%}}
+@media(max-width:520px){main{padding:0 14px;margin-top:16px}.top{padding:13px 14px;gap:12px}.logo{font-size:20px}.hero{padding:25px 20px;min-height:220px}.heroart{font-size:55px;padding:0}.perks{grid-template-columns:1fr}.products{gap:10px}.product{padding:9px}.pic{height:135px}.phone{transform:scale(.83)}.product h3{font-size:13px}.price{font-size:16px}.add{font-size:12px;padding:10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="logo">XCAT<span>MOBILE</span></div>
+  <div class="search"><input id="search" placeholder="ค้นหาโทรศัพท์มือถือ รุ่น หรือแบรนด์..." oninput="render()"><button onclick="render()">ค้นหา</button></div>
+  <button class="cartbtn" onclick="openCart()">🛒 ตะกร้า <span id="cartcount">0</span></button>
+ </div>
+ <nav><div class="navin"><a href="#">หน้าแรก</a><a href="#products">โทรศัพท์มือถือ</a><a href="#products">สินค้าแนะนำ</a><a href="#service">บริการของเรา</a><a href="#contact">ติดต่อเรา</a></div></nav>
+</header>
+<main>
+ <section class="hero">
+  <div><h1>SMARTPHONE<br>FOR YOUR STYLE.</h1><p>เลือกมือถือที่ใช่ ในราคาที่คุ้มค่า พร้อมบริการที่คุณไว้วางใจ</p><a class="cta" href="#products">เลือกซื้อสินค้า →</a></div>
+  <div class="heroart">📱</div>
+ </section>
+ <section class="perks" id="service">
+  <div class="perk">🚚 จัดส่งทั่วประเทศ<small>จัดส่งรวดเร็วและมีเลขติดตาม</small></div>
+  <div class="perk">🛡️ รับประกันสินค้า<small>ดูแลหลังการขายตามเงื่อนไขร้าน</small></div>
+  <div class="perk">💬 ให้คำปรึกษา<small>ช่วยเลือกมือถือให้เหมาะกับการใช้งาน</small></div>
+ </section>
+ <div class="sectionhead" id="products"><div><h2>โทรศัพท์มือถือ</h2><p>เลือกชมสินค้าและเพิ่มลงตะกร้าได้เลย</p></div><span style="color:#667085;font-size:13px" id="resultcount"></span></div>
+ <div class="filters">
+  <button class="filter active" onclick="setCategory('ทั้งหมด',this)">ทั้งหมด</button>
+  <button class="filter" onclick="setCategory('Apple',this)">Apple</button>
+  <button class="filter" onclick="setCategory('Samsung',this)">Samsung</button>
+  <button class="filter" onclick="setCategory('Android',this)">Android</button>
+ </div>
+ <div class="products" id="productsGrid"></div>
+</main>
+<footer id="contact"><div class="foot"><div><b style="font-size:20px">XCAT MOBILE</b><p>ร้านจำหน่ายโทรศัพท์มือถือและอุปกรณ์เสริม</p><small>ตัวอย่างเว็บไซต์ร้านค้าออนไลน์สำหรับโปรเจกต์ธุรกิจ</small></div><div><b>ติดต่อร้าน</b><p>โทร. 02-000-0000<br>อีเมล: xcatmobile@example.com</p><small>ข้อมูลติดต่อเป็นข้อมูลตัวอย่าง กรุณาเปลี่ยนก่อนใช้งานจริง</small></div></div></footer>
+
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><aside class="drawer">
+ <div class="drawhead"><h2>ตะกร้าสินค้า</h2><button class="x" onclick="closeCart()">✕</button></div>
+ <div id="cartItems"></div><div class="total"><span>ยอดรวม</span><span id="total">฿0</span></div>
+ <button class="checkout" onclick="checkout()">ดำเนินการสั่งซื้อ</button>
+ <p style="font-size:11px;color:#667085">* ระบบนี้เป็นตัวอย่าง ยังไม่เชื่อมต่อการชำระเงินจริง</p>
+</aside></div>
+<div class="modal" id="detailModal"><div class="modalbox" id="detailContent"></div></div>
+<div class="modal" id="checkoutModal"><div class="modalbox" id="modalContent">
+ <h2>ข้อมูลสำหรับจัดส่ง</h2><div class="note">ตัวอย่างระบบสั่งซื้อ: เมื่อกดยืนยัน ระบบจะแสดงเลขคำสั่งซื้อจำลอง ยังไม่มีการตัดเงินจริงหรือส่งข้อมูลไปยังร้านค้า</div>
+ <div class="field"><label>ชื่อ-นามสกุล</label><input id="customer" placeholder="กรอกชื่อผู้รับ"></div>
+ <div class="field"><label>เบอร์โทรศัพท์</label><input id="phone" placeholder="กรอกเบอร์โทรศัพท์" inputmode="tel"></div>
+ <div class="field"><label>ที่อยู่จัดส่ง</label><textarea id="address" rows="3" placeholder="บ้านเลขที่ ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด รหัสไปรษณีย์"></textarea></div>
+ <div class="field"><label>วิธีชำระเงิน (ตัวอย่าง)</label><select id="payment"><option>เก็บเงินปลายทาง (ตัวอย่าง)</option><option>โอนเงิน (ยังไม่เชื่อมต่อ)</option></select></div>
+ <button class="checkout" onclick="placeOrder()">ยืนยันคำสั่งซื้อ</button><button class="x" style="width:100%;margin-top:8px" onclick="closeCheckout()">ยกเลิก</button>
+</div></div>
+<script>
+const products=[
+{id:1,name:"iPhone 15 128GB",brand:"Apple",price:23900,old:26900,desc:"จอ Super Retina • กล้องคู่",badge:"ขายดี"},
+{id:2,name:"iPhone 14 128GB",brand:"Apple",price:18900,old:21900,desc:"ชิป A15 • กล้องคู่",badge:"คุ้มค่า"},
+{id:3,name:"Samsung Galaxy S24",brand:"Samsung",price:25900,old:28900,desc:"Galaxy AI • กล้องคมชัด",badge:"รุ่นแนะนำ"},
+{id:4,name:"Samsung Galaxy A55",brand:"Samsung",price:12900,old:14900,desc:"จอ AMOLED • แบตอึด",badge:"ยอดนิยม"},
+{id:5,name:"OPPO Reno12 5G",brand:"Android",price:11999,old:13999,desc:"ถ่ายภาพสวย • ชาร์จไว",badge:"ใหม่"},
+{id:6,name:"vivo V30 5G",brand:"Android",price:13999,old:15999,desc:"Aura Light • จอสวย",badge:"แนะนำ"},
+{id:7,name:"Xiaomi Redmi Note 13",brand:"Android",price:6999,old:7999,desc:"จอ AMOLED • คุ้มราคา",badge:"ราคาดี"},
+{id:8,name:"Samsung Galaxy Z Flip5",brand:"Samsung",price:24900,old:29900,desc:"จอพับได้ • ดีไซน์โดดเด่น",badge:"พรีเมียม"}
+];
+let category="ทั้งหมด",cart={};
+const specs={
+ 1:{screen:"6.1 นิ้ว Super Retina XDR OLED",chip:"A16 Bionic",camera:"กล้องหลัก 48MP + Ultra Wide 12MP",battery:"เล่นวิดีโอสูงสุดประมาณ 20 ชั่วโมง",storage:"128GB",network:"5G",colors:"ดำ / ฟ้า / ชมพู / เหลือง / เขียว"},
+ 2:{screen:"6.1 นิ้ว Super Retina XDR OLED",chip:"A15 Bionic",camera:"กล้องคู่ 12MP",battery:"เล่นวิดีโอสูงสุดประมาณ 20 ชั่วโมง",storage:"128GB",network:"5G",colors:"มิดไนท์ / สตาร์ไลท์ / น้ำเงิน / ม่วง / แดง"},
+ 3:{screen:"6.2 นิ้ว Dynamic AMOLED 2X",chip:"Exynos 2400",camera:"กล้องหลัก 50MP + Telephoto 10MP + Ultra Wide 12MP",battery:"4,000 mAh",storage:"256GB (ตัวอย่าง)",network:"5G",colors:"Onyx Black / Marble Gray / Cobalt Violet / Amber Yellow"},
+ 4:{screen:"6.6 นิ้ว Super AMOLED",chip:"Exynos 1480",camera:"กล้องหลัก 50MP + Ultra Wide 12MP + Macro 5MP",battery:"5,000 mAh",storage:"128GB (ตัวอย่าง)",network:"5G",colors:"Awesome Iceblue / Navy / Lilac / Lemon"},
+ 5:{screen:"6.7 นิ้ว AMOLED",chip:"MediaTek Dimensity 7300",camera:"กล้องหลัก 50MP",battery:"5,000 mAh (โดยประมาณ)",storage:"256GB (ตัวอย่าง)",network:"5G",colors:"สีตามรุ่นที่วางจำหน่าย"},
+ 6:{screen:"6.78 นิ้ว AMOLED",chip:"Qualcomm Snapdragon 7 Gen 3",camera:"กล้องหน้า 50MP + กล้องหลัง 50MP",battery:"5,000 mAh (โดยประมาณ)",storage:"256GB (ตัวอย่าง)",network:"5G",colors:"สีตามรุ่นที่วางจำหน่าย"},
+ 7:{screen:"6.67 นิ้ว AMOLED",chip:"ขึ้นอยู่กับรุ่นย่อย",camera:"กล้องหลักความละเอียดสูง (ขึ้นอยู่กับรุ่นย่อย)",battery:"5,000 mAh (โดยประมาณ)",storage:"ขึ้นอยู่กับรุ่นย่อย",network:"4G / 5G ตามรุ่น",colors:"สีตามรุ่นที่วางจำหน่าย"},
+ 8:{screen:"จอหลัก 6.7 นิ้ว Dynamic AMOLED 2X",chip:"Snapdragon 8 Gen 2 for Galaxy",camera:"กล้องหลัก 12MP + Ultra Wide 12MP",battery:"3,700 mAh",storage:"256GB (ตัวอย่าง)",network:"5G",colors:"สีตามรุ่นที่วางจำหน่าย"}
+};
+const money=n=>"฿"+n.toLocaleString("th-TH");
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=products.filter(p=>(category==="ทั้งหมด"||p.brand===category)&&(p.name+" "+p.brand).toLowerCase().includes(q));
+ document.getElementById("resultcount").textContent=list.length+" รายการ";
+ document.getElementById("productsGrid").innerHTML=list.map((p,i)=>`<article class="product"><div class="pic"><span class="tag">${p.badge}</span><div class="phone ${['','p2','p3','p4'][i%4]}"></div></div><h3>${p.name}</h3><div class="spec">${p.desc}</div><div class="price">${money(p.price)}<span class="old">${money(p.old)}</span></div><div class="actions"><button class="detail" onclick="showDetails(${p.id})">ดูรายละเอียด</button><button class="add" onclick="addCart(${p.id})">＋ ใส่ตะกร้า</button></div></article>`).join("")||'<p>ไม่พบสินค้าที่ค้นหา</p>';
+}
+function showDetails(id){
+ const p=products.find(x=>x.id===id),s=specs[id]||{};
+ document.getElementById("detailContent").innerHTML=`
+ <div class="drawhead"><h2>รายละเอียดสินค้า</h2><button class="x" onclick="closeDetails()">✕</button></div>
+ <div class="pic" style="margin:16px 0"><div class="phone ${id%4===2?'p2':id%4===3?'p3':id%4===0?'p4':''}"></div></div>
+ <h2 style="margin:8px 0">${p.name}</h2><div style="font-size:23px;font-weight:900;color:#155bd1">${money(p.price)}</div>
+ <p style="color:#667085;font-size:13px">${p.desc}</p>
+ <h3>ข้อมูลและสเปกเบื้องต้น</h3>
+ <div style="border:1px solid #e7eaf0;border-radius:12px;overflow:hidden">
+ ${[['หน้าจอ',s.screen],['ชิปประมวลผล',s.chip],['กล้อง',s.camera],['แบตเตอรี่',s.battery],['ความจุ',s.storage],['เครือข่าย',s.network],['สี',s.colors]].map(([k,v])=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-bottom:1px solid #eef0f4;font-size:13px"><b>${k}</b><span style="text-align:right;color:#475467">${v||'-'}</span></div>`).join('')}
+ </div>
+ <div class="note">หมายเหตุ: รายละเอียดบางรายการเป็นข้อมูลตัวอย่างหรือขึ้นอยู่กับรุ่นย่อยและประเทศที่จำหน่าย โปรดตรวจสอบสเปกและสินค้าจริงกับร้านก่อนสั่งซื้อ</div>
+ <button class="checkout" onclick="addCart(${p.id});closeDetails();openCart()">เพิ่มลงตะกร้า • ${money(p.price)}</button>`;
+ document.getElementById("detailModal").classList.add("show");
+}
+function closeDetails(){document.getElementById("detailModal").classList.remove("show")}
+function setCategory(c,el){category=c;document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));el.classList.add("active");render()}
+function addCart(id){cart[id]=(cart[id]||0)+1;updateCart();document.getElementById("cartcount").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function updateCart(){
+ const entries=Object.entries(cart).filter(([id,q])=>q>0);let total=0;
+ document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id==id);total+=p.price*q;return `<div class="cartrow"><div><b>${p.name}</b><small>${money(p.price)} / เครื่อง</small><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${q}<button onclick="changeQty(${id},1)">＋</button></div></div><b>${money(p.price*q)}</b></div>`}).join(""):'<div class="empty">🛒<br><br>ยังไม่มีสินค้าในตะกร้า</div>';
+ document.getElementById("total").textContent=money(total);document.getElementById("cartcount").textContent=entries.reduce((a,[id,q])=>a+q,0);
+}
+function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];updateCart()}
+function openCart(){updateCart();document.getElementById("cartOverlay").classList.add("show")}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("show")}
+function checkout(){if(!Object.keys(cart).length){alert("กรุณาเลือกสินค้าก่อน");return}closeCart();document.getElementById("checkoutModal").classList.add("show")}
+function closeCheckout(){document.getElementById("checkoutModal").classList.remove("show")}
+function placeOrder(){
+ const name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim(),address=document.getElementById("address").value.trim();
+ if(!name||!phone||!address){alert("กรุณากรอกชื่อ เบอร์โทรศัพท์ และที่อยู่ให้ครบ");return}
+ const order="XC"+Date.now().toString().slice(-7);
+ document.getElementById("modalContent").innerHTML=`<div class="success"><div class="check">✅</div><h2>รับคำสั่งซื้อจำลองแล้ว!</h2><p>เลขคำสั่งซื้อ: <b>${order}</b></p><p>ขอบคุณคุณ ${name}</p><p style="font-size:13px;color:#667085">นี่เป็นการสาธิตบนหน้าเว็บเท่านั้น ร้านยังไม่ได้รับคำสั่งซื้อจริง</p><button class="checkout" onclick="location.reload()">กลับไปเลือกซื้อสินค้า</button></div>`;
+ cart={};updateCart();
+}
+render();updateCart();
+</script>
+</body>
+</html>
